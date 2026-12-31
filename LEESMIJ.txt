@@ -1,0 +1,36 @@
+DE VOS FOTOGRAFIE – websiteprototype – alternatief ontwerp 2
+
+Statische maatwerkwebsite met vijf losse pagina's en één centraal content.json.
+Dezelfde opzet als Het Snuffelteam, Buiten & Blik en Trimsalon Plukje.
+
+GITHUB PAGES + PAGES CMS
+Upload alle INHOUD van deze map naar de root van een nieuwe GitHub-repository,
+inclusief het verborgen .pages.yml. Zet GitHub Pages vervolgens op de gekozen
+branch en root (/). Voeg die repository toe aan https://pagescms.org/
+(beheer via https://app.pagescms.org/). Via de meegeleverde configuratie kan
+Adinda alle hoofdteksten, portfoliofoto's, prijzen, contactgegevens en het logo
+wijzigen zonder de opmaak aan te passen. De eigenaar moet de CMS-koppeling en
+GitHub-toegang zelf activeren. Deze versie is bedoeld voor de aparte repository De-Vos-Fotografie2.
+
+Lokaal bekijken: pak de ZIP uit en voer in de uitgepakte rootmap uit:
+python -m http.server 8000
+Open vervolgens http://localhost:8000. De inhoud wordt via HTTP geladen.
+
+VOOR DEFINITIEVE PUBLICATIE
+- Laat Adinda de conceptteksten, diensten en tarieven controleren. Er zijn geen
+  onbevestigde prijzen, locatie of concrete persoonlijke feiten ingevuld.
+- Vervang de tijdelijke uitsneden van Instagram-screenshots met de originele
+  foto's in Pages CMS. Het originele fotoveld heeft voorrang op de uitsnede.
+  Verwijder daarna desgewenst de twee screenshotbestanden uit images/.
+- Voeg het scherpe originele logo toe in het logoveld; het concept gebruikt
+  tijdelijk de aangeleverde visitekaart als bron voor logo en bloemen.
+- Voeg het echte e-mailadres toe. Zolang prototype actief is, verstuurt of bewaart het voorbeeldformulier niets; Instagram en e-mail zijn niet gekoppeld. Na het uitschakelen van prototype kan het formulier een mailprogramma openen of een bericht kopiëren.
+  Het formulier verstuurt niet zelfstandig en slaat geen gegevens op.
+- Zet 'prototype' uit wanneer de informatie en afbeeldingen zijn goedgekeurd.
+- Controleer voor publicatie de benodigde privacyinformatie.
+- Het portfolio filtert op Honden, Paarden en Andere dieren. Bij het toevoegen
+  van een foto in Pages CMS volstaan categorie, eigen foto en fotobeschrijving.
+  Verander de verborgen slugs en categorie-id's niet.
+
+Lettertypen Cormorant Garamond en Jost (SIL Open Font License); de licenties staan
+in fonts/.

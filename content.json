@@ -1,0 +1,39 @@
+{
+  "naam": "De Vos Fotografie",
+  "merkregel": "Dierenfotografie door Adinda",
+  "logo": "",
+  "email": "",
+  "instagram": "",
+  "prototype": true,
+  "paginas": [
+    {"slug":"home","menu":"Home","titel":"Jouw dier.\nJullie verhaal.","intro":"Van die ene blik tot de band die jullie samen hebben. Ik leg graag vast wat jouw dier zo bijzonder maakt.","tekst":"Of het nu gaat om een vrolijke hond, een prachtig paard of een ander geliefd dier: ieder heeft een eigen karakter. Juist dat maakt een foto voor mij bijzonder."},
+    {"slug":"over-adinda","menu":"Over Adinda","titel":"Hoi, ik ben Adinda!","intro":"De fotograaf achter De Vos Fotografie.","sectietitel":"Een oog voor jouw dier","tekst":"Ik vind het mooi om dieren te fotograferen zoals ze zijn. Een nieuwsgierige blik, een speels moment of juist de rust wanneer jullie samen zijn.\n\nMet De Vos Fotografie wil ik die bijzondere momenten vastleggen. Foto's die niet alleen mooi zijn, maar waarin je jouw dier ook echt herkent.","foto":"","alt":"Paard en eigenaar tussen de bloeiende heide"},
+    {"slug":"portfolio","menu":"Portfolio","titel":"Vol karakter, vol leven.","intro":"Een kijkje in mijn werk. Van intieme portretten tot spontane momenten in de natuur."},
+    {"slug":"fotoshoots","menu":"Fotoshoots & tarieven","titel":"Een fotoshoot die bij jullie past.","intro":"Samen kijken we naar een fijne manier om jouw dier voor de camera vast te leggen, op een plek die bij jullie past.","tekst":"Vertel me over jouw dier en wat je graag zou willen vastleggen. Dan kunnen we bespreken wat mogelijk is en welke fotoshoot het beste past."},
+    {"slug":"contact","menu":"Contact","titel":"Laten we iets moois vastleggen.","intro":"Heb je een vraag of wil je een fotoshoot bespreken? Stuur me gerust een berichtje.","tekst":"Vertel me een beetje over jezelf, jouw dier en je wensen. Ik denk graag met je mee."}
+  ],
+  "hero": [
+    {"foto":"","bron":"images/instagram-boven.webp","uitsnede":"238,254,233,312,709,1536","alt":"Lichtbruine hond tussen warme herfstbladeren"},
+    {"foto":"","bron":"images/instagram-onder.webp","uitsnede":"238,1135,233,312,709,1536","alt":"Donker paard in galop door een duinlandschap"}
+  ],
+  "aanbodKop":"Wie mag er voor mijn lens?",
+  "aanbodIntro":"Elk dier heeft iets eigens. En juist dat mag gezien worden.",
+  "aanbod":[
+    {"id":"honden","titel":"Honden","kort":"Van ondeugende snoet tot trouwe maatjes.","tekst":"Een portret, een speels moment of samen op pad. Een fotoshoot waarin jouw hond helemaal zichzelf mag zijn.","prijs":"Op aanvraag","foto":"","bron":"images/instagram-boven.webp","uitsnede":"475,570,233,312,709,1536","alt":"Duitse herder tussen geel herfstblad"},
+    {"id":"paarden","titel":"Paarden","kort":"Kracht, elegantie en jullie bijzondere band.","tekst":"Een mooi portret van je paard, vrij in beweging of samen met jou. We kijken naar de beelden die bij jullie passen.","prijs":"Op aanvraag","foto":"","bron":"images/instagram-onder.webp","uitsnede":"0,820,233,312,709,1536","alt":"Zwart paard bij een veld met gele bloemen"},
+    {"id":"andere","titel":"Andere dieren","kort":"Elk dier verdient een eigen verhaal.","tekst":"Ook een ander dier kan het stralende middelpunt van een fotoshoot zijn. Vertel me gerust over jouw dier en wensen.","prijs":"Op aanvraag","foto":"","bron":"images/instagram-onder.webp","uitsnede":"238,820,233,312,709,1536","alt":"Zwartbonte koe in een weiland"}
+  ],
+  "galerij":[
+    {"categorie":"honden","foto":"","bron":"images/instagram-boven.webp","uitsnede":"238,254,233,312,709,1536","alt":"Hond tussen herfstbladeren"},
+    {"categorie":"paarden","foto":"","bron":"images/instagram-onder.webp","uitsnede":"238,1135,233,312,709,1536","alt":"Paard in galop door de duinen"},
+    {"categorie":"honden","foto":"","bron":"images/instagram-boven.webp","uitsnede":"475,285,233,280,709,1536","alt":"Twee honden op een boomstronk"},
+    {"categorie":"paarden","foto":"","bron":"images/instagram-onder.webp","uitsnede":"0,539,233,276,709,1536","alt":"Paard en eigenaar tussen bloeiende heide"},
+    {"categorie":"andere","foto":"","bron":"images/instagram-onder.webp","uitsnede":"238,820,233,312,709,1536","alt":"Koe in een weiland"},
+    {"categorie":"honden","foto":"","bron":"images/instagram-boven.webp","uitsnede":"475,570,233,312,709,1536","alt":"Duitse herder in een herfstbos"},
+    {"categorie":"paarden","foto":"","bron":"images/instagram-onder.webp","uitsnede":"0,820,233,312,709,1536","alt":"Zwart paard in een bloemenveld"},
+    {"categorie":"andere","foto":"","bron":"images/instagram-onder.webp","uitsnede":"0,1135,233,312,709,1536","alt":"Bruin konijn met een groen blad"},
+    {"categorie":"honden","foto":"","bron":"images/instagram-boven.webp","uitsnede":"475,920,233,277,709,1536","alt":"Zwart-witte hond voor een lichte achtergrond"}
+  ],
+  "over":{"titel":"Hoi, ik ben Adinda!","tekst":"Ik ben het gezicht achter De Vos Fotografie. Met mijn camera leg ik graag de persoonlijkheid van dieren vast, én de mooie momenten die jullie samen beleven.","foto":"","bron":"images/instagram-onder.webp","uitsnede":"0,539,233,276,709,1536","alt":"Paard en mens op de heide"},
+  "kennismaken":{"titel":"Welke herinnering wil jij bewaren?","tekst":"Ik hoor graag wat jij in gedachten hebt.","knop":"Stuur mij een bericht"}
+}

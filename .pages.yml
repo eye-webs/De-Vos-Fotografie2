@@ -1,0 +1,88 @@
+media:
+  input: images
+  output: images
+content:
+  - name: inhoud
+    label: Teksten en foto's
+    type: file
+    path: content.json
+    format: json
+    fields:
+      - {name: naam, label: Bedrijfsnaam, type: string}
+      - {name: merkregel, label: Korte merkregel, type: string}
+      - {name: logo, label: Eigen logo (optioneel), type: image}
+      - {name: email, label: E-mailadres, type: string}
+      - {name: instagram, label: Instagram (volledige URL), type: string}
+      - {name: prototype, label: Toon conceptmelding, type: boolean}
+      - name: paginas
+        label: Pagina's
+        type: object
+        list: true
+        fields:
+          - {name: slug, type: string, hidden: true}
+          - {name: menu, label: Menunaam, type: string}
+          - {name: titel, label: Hoofdtitel, type: text}
+          - {name: intro, label: Introductie, type: text}
+          - {name: sectietitel, label: Kop tekstgedeelte, type: string}
+          - {name: tekst, label: Tekstgedeelte, type: text}
+          - {name: foto, label: Eigen foto (over Adinda), type: image}
+          - {name: alt, label: Fotobeschrijving, type: string}
+      - name: hero
+        label: Twee openingsfoto's
+        type: object
+        list: true
+        fields:
+          - {name: foto, label: Eigen foto, type: image}
+          - {name: bron, type: string, hidden: true}
+          - {name: uitsnede, type: string, hidden: true}
+          - {name: alt, label: Fotobeschrijving, type: string}
+      - {name: aanbodKop, label: Kop fotoshoots (home), type: string}
+      - {name: aanbodIntro, label: Intro fotoshoots (home), type: text}
+      - name: aanbod
+        label: Soorten fotoshoots en tarieven
+        type: object
+        list: true
+        fields:
+          - {name: id, type: string, hidden: true}
+          - {name: titel, label: Titel, type: string}
+          - {name: kort, label: Korte omschrijving, type: string}
+          - {name: tekst, label: Omschrijving, type: text}
+          - {name: prijs, label: Tarief, type: string}
+          - {name: foto, label: Eigen foto, type: image}
+          - {name: bron, type: string, hidden: true}
+          - {name: uitsnede, type: string, hidden: true}
+          - {name: alt, label: Fotobeschrijving, type: string}
+      - name: galerij
+        label: Portfolio
+        type: object
+        list: true
+        fields:
+          - name: categorie
+            label: Categorie
+            type: select
+            options:
+              values:
+                - {label: Honden, value: honden}
+                - {label: Paarden, value: paarden}
+                - {label: Andere dieren, value: andere}
+          - {name: foto, label: Eigen foto, type: image}
+          - {name: bron, type: string, hidden: true}
+          - {name: uitsnede, type: string, hidden: true}
+          - {name: alt, label: Fotobeschrijving, type: string}
+      - name: over
+        label: Kennismaking (home)
+        type: object
+        fields:
+          - {name: titel, label: Titel, type: string}
+          - {name: tekst, label: Tekst, type: text}
+          - {name: foto, label: Eigen foto, type: image}
+          - {name: bron, type: string, hidden: true}
+          - {name: uitsnede, type: string, hidden: true}
+          - {name: alt, label: Fotobeschrijving, type: string}
+      - name: kennismaken
+        label: Contactblok
+        type: object
+        fields:
+          - {name: titel, label: Kop, type: string}
+          - {name: tekst, label: Tekst, type: text}
+          - {name: knop, label: Knoptekst, type: string}
