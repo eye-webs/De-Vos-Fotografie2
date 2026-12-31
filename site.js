@@ -28,6 +28,7 @@ const logo=C=>{const a=link('home','','brand');a.setAttribute('aria-label',C.naa
  return a
 };
 const flower=()=>{let f=crop('images/visitekaartje.webp','105,116,467,444,1536,1016','','flower');f.setAttribute('aria-hidden','true');return f};
+const ornamentHeading=(tag,title)=>add(q('div','ornament-heading'),flower(),q(tag,'',title));
 const sectionHead=(title,body)=>add(q('div','section-heading'),q('h2','',title),body?q('p','',body):null);
 const instagram=C=>C.prototype?q('span','insta-link','Instagram (voorbeeld)'):C.instagram&&/^https?:\/\//i.test(C.instagram)?Object.assign(q('a','insta-link','Instagram ↗'),{href:C.instagram,target:'_blank',rel:'noopener noreferrer'}):null;
 function header(C,page){
@@ -39,7 +40,7 @@ function header(C,page){
  b.addEventListener('click',()=>toggle(!menu.classList.contains('open')));document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.classList.contains('open')){toggle(false);b.focus()}});
  document.querySelector('#site-header').replaceChildren(add(nav,logo(C),b,menu));
 }
-function pageIntro(page){return sec('page-heading',flower(),wrap(q('h1','',page.titel),q('p','lead',page.intro)))}
+function pageIntro(page){return sec('page-heading',wrap(add(q('div','page-title-row'),flower(),add(q('div','page-title-copy'),q('h1','',page.titel),q('p','lead',page.intro)))))}
 function showOffers(C,isHome){
  const cards=q('div','offer-grid');
  C.aanbod.forEach(s=>{
@@ -71,7 +72,7 @@ function contact(C,page){
  const button=q('button','button',C.prototype?'Verstuur bericht':email?'Open bericht in e-mail':'Kopieer mijn bericht');button.type='submit';
  form.append(field('Je naam','text','naam',true),field('Je e-mailadres','email','email',true),add(q('div','field'),l,s),field('Je bericht','textarea','bericht',true),button,status);
  form.addEventListener('submit',async e=>{e.preventDefault();if(C.prototype){status.textContent='Dit is een showmodel. Je bericht is niet verzonden of opgeslagen.';return;}const d=new FormData(form);const subject=d.get('onderwerp')||'Vraag over een fotoshoot';const message='Naam: '+d.get('naam')+'\nE-mailadres: '+d.get('email')+'\n\n'+d.get('bericht');if(email){location.href='mailto:'+email+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(message);status.textContent='Verstuur je bericht in je e-mailprogramma.'}else{try{await navigator.clipboard.writeText('Onderwerp: '+subject+'\n\n'+message);status.textContent='Het bericht is gekopieerd. Er is niets verstuurd.'}catch{status.textContent='Kopiëren is niet gelukt. Selecteer de tekst en kopieer deze zelf.'}}});
- const info=add(q('div','contact-copy'),flower(),q('h2','','Ik hoor graag van je!'),textBlock(page.tekst),email?Object.assign(q('a','text-link',email),{href:'mailto:'+email}):null,instagram(C),C.prototype?q('p','note','Voorbeeldformulier: er zijn nog geen echte contactgegevens gekoppeld. Er wordt niets verzonden of opgeslagen.'):!email?q('p','note','Er is nog geen e-mailadres gekoppeld.'):null);
+ const info=add(q('div','contact-copy'),ornamentHeading('h2','Ik hoor graag van je!'),textBlock(page.tekst),email?Object.assign(q('a','text-link',email),{href:'mailto:'+email}):null,instagram(C),C.prototype?q('p','note','Voorbeeldformulier: er zijn nog geen echte contactgegevens gekoppeld. Er wordt niets verzonden of opgeslagen.'):!email?q('p','note','Er is nog geen e-mailadres gekoppeld.'):null);
  return sec('contact-section',wrap(add(q('div','contact-grid'),info,form)))
 }
 async function boot(){
@@ -79,15 +80,15 @@ async function boot(){
  document.title=page.menu+' | '+C.naam;document.querySelector('meta[name=description]').content=page.intro;
  header(C,page);main.replaceChildren();
  if(page.slug==='home'){
-  const copy=add(q('div','hero-copy'),add(q('div','hero-title'),q('p','eyebrow',C.merkregel),q('h1','',page.titel)),add(q('div','hero-detail'),q('p','lead',page.intro),add(q('div','actions'),link('portfolio','Bekijk mijn portfolio','button light-button'),link('fotoshoots','Ontdek de fotoshoots','text-link'))));
+  const copy=add(q('div','hero-copy'),add(q('div','hero-title'),add(q('div','eyebrow-row'),flower(),q('p','eyebrow',C.merkregel)),q('h1','',page.titel)),add(q('div','hero-detail'),q('p','lead',page.intro),add(q('div','actions'),link('portfolio','Bekijk mijn portfolio','button light-button'),link('fotoshoots','Ontdek de fotoshoots','text-link'))));
   const heroEntries=[...C.hero.slice(0,2),C.galerij.find(e=>e.categorie==='honden' && e.alt!==C.hero[0]?.alt && e.uitsnede!==C.hero[0]?.uitsnede && e.uitsnede) || C.aanbod[0]].filter(Boolean);
   const visuals=add(q('div','hero-visuals'),heroEntries.map((e,i)=>photo(e,'hero-image hero-'+i)));
   main.append(sec('hero',visuals,wrap(copy)),sec('intro-strip',wrap(flower(),q('p','',page.tekst))),showOffers(C,true));
-  main.append(sec('about-preview',wrap(add(q('div','about-grid'),photo(C.over,'about-photo'),add(q('div','about-copy'),flower(),q('h2','',C.over.titel),textBlock(C.over.tekst),link('over-adinda','Leer mij kennen','button outline'))))));
+  main.append(sec('about-preview',wrap(add(q('div','about-grid'),photo(C.over,'about-photo'),add(q('div','about-copy'),ornamentHeading('h2',C.over.titel),textBlock(C.over.tekst),link('over-adinda','Leer mij kennen','button outline'))))));
  }else if(page.slug==='portfolio'){main.append(pageIntro(page),gallery(C))}
  else if(page.slug==='fotoshoots'){main.append(pageIntro(page),showOffers(C,false),sec('story',wrap(textBlock(page.tekst))))}
  else if(page.slug==='over-adinda'){
-  main.append(pageIntro(page),sec('about-page',wrap(add(q('div','about-grid'),photo({...C.over,foto:page.foto||C.over.foto,alt:page.alt||C.over.alt},'about-photo'),add(q('div','about-copy'),flower(),q('h2','',page.sectietitel),textBlock(page.tekst),link('portfolio','Bekijk mijn werk','button'))))));
+  main.append(pageIntro(page),sec('about-page',wrap(add(q('div','about-grid'),photo({...C.over,foto:page.foto||C.over.foto,alt:page.alt||C.over.alt},'about-photo'),add(q('div','about-copy'),ornamentHeading('h2',page.sectietitel),textBlock(page.tekst),link('portfolio','Bekijk mijn werk','button'))))));
  }else if(page.slug==='contact'){main.append(pageIntro(page),contact(C,page))}
  if(page.slug!=='contact')main.append(sec('callout',flower(),wrap(add(q('div','callout-inner'),add(q('div'),q('h2','',C.kennismaken.titel),q('p','',C.kennismaken.tekst)),link('contact',C.kennismaken.knop,'button light-button')))));
  const footer=document.querySelector('#footer');
@@ -95,3 +96,4 @@ async function boot(){
  if(location.hash){let t=document.getElementById(location.hash.slice(1));if(t)requestAnimationFrame(()=>t.scrollIntoView())}
 }
 boot().catch(err=>{document.querySelector('#main').replaceChildren(q('p','loading','De website kon niet worden geladen. Probeer het opnieuw.'));console.error(err)});
+

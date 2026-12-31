@@ -124,3 +124,108 @@ span.insta-link{text-decoration:none;cursor:default}
  .contact-section{padding:31px 0 40px}.contact-grid{grid-template-columns:1fr;gap:24px}.contact-form{padding:20px}
  .callout{padding:36px 0}.callout-inner{align-items:center;gap:18px}.callout .flower{width:180px;opacity:.19}
 }
+
+/* Ontwerp 2 — omgekeerd kleurenpalet en ornamenten naast de tekst. */
+:root{
+ --paper:var(--petrol);
+ --cream:var(--petrol);
+ --pale:#e7f1e9;
+ --nav-light:#f1f7f3;
+ --surface-light:#e7f1e9;
+ --field-light:#f5faf6;
+ --on-green:#f5f9f6;
+ --muted-on-green:#d4e5e0;
+ --line-on-green:#527873;
+ --line-on-light:#bccfc3;
+}
+body{background:var(--petrol);color:var(--on-green)}
+a:hover{color:inherit}
+
+/* Lichte navigatie met donkere, vrijstaande logolijnen. */
+#site-header{background:var(--nav-light);color:var(--petrol);border-bottom:1px solid var(--line-on-light)}
+#site-header .logo-crop,#footer .logo-crop{
+ filter:grayscale(1) invert(1) contrast(2.6);
+ mix-blend-mode:multiply;
+}
+.menu a,.menu a[aria-current=page],.menu a.nav-contact,.menu a.nav-contact:hover{color:var(--petrol)}
+.menu a[aria-current=page]::after,.menu a:hover::after{background:var(--petrol)}
+.menu-toggle{color:var(--petrol);border-color:#86a79c}
+
+/* De drie beelden blijven de blikvanger; het tekstvlak wordt lichtgroen. */
+.hero{background:var(--petrol)}
+.hero-copy{background:var(--surface-light);color:var(--petrol)}
+.hero-copy:after{display:none}
+.hero-copy h1,.hero-copy .text-link{color:var(--petrol)}
+.hero-copy .eyebrow{color:var(--muted);margin:0;font-weight:600;letter-spacing:.13em}
+.hero-copy .lead{color:var(--ink)}
+.hero-copy .text-link{border-color:#71938a}
+.hero-copy .light-button,.callout .light-button{background:var(--petrol);color:var(--on-green);border-color:var(--petrol)}
+.hero-copy .light-button:hover,.callout .light-button:hover{background:#145461;border-color:#145461;color:white}
+
+/* Ornamenten staan nu aan het begin van de kop of het tekstblok. */
+.eyebrow-row,.ornament-heading,.page-title-row{
+ display:flex;align-items:center;gap:15px;
+}
+.eyebrow-row{margin-bottom:12px}
+.eyebrow-row .flower{width:56px;flex:0 0 56px;margin:0}
+.ornament-heading{margin-bottom:18px;align-items:center}
+.ornament-heading h2{margin-bottom:0}
+.ornament-heading .flower,.about-copy .ornament-heading .flower,.contact-copy .ornament-heading .flower{width:62px;flex:0 0 62px;margin:0}
+.page-title-row{align-items:flex-start;gap:22px}
+.page-title-copy{min-width:0}
+.page-heading .page-title-row .flower{
+ position:relative;left:auto;right:auto;top:auto;width:86px;flex:0 0 86px;
+ z-index:0;transform:none;opacity:.88;filter:grayscale(1) invert(1) contrast(2.6);mix-blend-mode:multiply
+}
+
+/* Wit wordt het donkergroene merkvlak; vroegere grijstinten zijn zachtgroen. */
+.intro-strip{background:var(--petrol);color:var(--on-green)}
+.intro-strip .wrap{flex-direction:row;align-items:flex-start;justify-content:center;gap:24px}
+.intro-strip p{text-align:left;margin:0}
+.intro-strip .flower{width:80px;flex:0 0 80px;margin:0}
+.intro-strip .flower,.about-page .flower,.contact-copy .flower{
+ filter:grayscale(1) contrast(2.5);
+ mix-blend-mode:screen;opacity:.88
+}
+.home-offers .section-heading,.session-offers .offer-card,.filters{border-color:var(--line-on-green)}
+.home-offers .section-heading h2,.session-offers .offer-copy h2,.session-offers .price,
+.about-page .about-copy h2,.contact-copy h2{color:var(--on-green)}
+.home-offers .section-heading p,.session-offers .offer-copy p,
+.about-page .about-copy p,.story .text-block,.contact-copy p,.contact-copy .note{color:var(--muted-on-green)}
+.session-offers .offer-card{background:transparent}
+.session-offers .price{color:var(--on-green)}
+.session-offers .button.outline{color:var(--on-green);border-color:#b7d1c9}
+.session-offers .button.outline:hover,.about-page .button:hover{background:var(--surface-light);color:var(--petrol);border-color:var(--surface-light)}
+.about-page .button{background:var(--nav-light);color:var(--petrol);border-color:var(--nav-light)}
+.about-preview{background:var(--surface-light);color:var(--ink)}
+.about-preview .about-copy p{color:var(--muted)}
+.page-heading{background:var(--surface-light);color:var(--petrol)}
+.page-heading h1{color:var(--petrol)}
+.page-heading .lead{color:var(--ink)}
+.filter,.gallery-end .insta-link,.contact-copy .insta-link,.contact-copy .text-link{color:var(--on-green)}
+.filter[aria-pressed=true],.filter:hover{color:var(--on-green)}
+.filter[aria-pressed=true]:after,.filter:hover:after{background:#e8f4ed}
+
+/* Luchtig lichtgroen formulier op het donkere vlak. */
+.contact-form{background:var(--surface-light);color:var(--ink)}
+.field input,.field select,.field textarea{background:var(--field-light);border-color:#9bb8a9;color:var(--ink)}
+.callout{background:var(--surface-light);color:var(--petrol)}
+.callout p{color:var(--muted)}
+.callout .flower{filter:grayscale(1) invert(1) contrast(2.5);mix-blend-mode:multiply;opacity:.12}
+#footer{background:var(--nav-light);color:var(--ink);border-top:1px solid var(--line-on-light)}
+.footer-main a:hover{color:var(--petrol)}
+.footer-bottom{border-color:var(--line-on-light);color:var(--muted)}
+
+@media(max-width:760px){
+ .menu{background:var(--nav-light);box-shadow:0 7px 12px #01272d22}
+ .eyebrow-row{gap:10px;margin-bottom:10px}
+ .eyebrow-row .flower{width:43px;flex-basis:43px}
+ .page-title-row{gap:12px}
+ .page-heading .page-title-row .flower{width:52px;flex-basis:52px;opacity:.88}
+ .ornament-heading{gap:12px;margin-bottom:13px}
+ .ornament-heading h2{margin-bottom:0}
+ .about-preview .about-copy .ornament-heading .flower,.about-copy .ornament-heading .flower,.contact-copy .ornament-heading .flower{width:51px;flex-basis:51px;margin:0}
+ .intro-strip .wrap{gap:13px}
+ .intro-strip .flower{width:50px;flex-basis:50px;margin:0}
+ .callout .flower{opacity:.12}
+}
